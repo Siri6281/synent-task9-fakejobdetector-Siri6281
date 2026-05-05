@@ -4,15 +4,12 @@ import re
 import nltk
 from nltk.corpus import stopwords
 from nltk.stem import PorterStemmer
-
 nltk.download('stopwords', quiet=True)
-
 st.set_page_config(
     page_title="Job Detector",
     page_icon="🔍",
     layout="wide"
 )
-# Hide sidebar instantly
 st.markdown("""
 <style>
     [data-testid="stSidebar"] {display: none !important;}
@@ -20,7 +17,6 @@ st.markdown("""
     section[data-testid="stSidebarContent"] {display: none !important;}
 </style>
 """, unsafe_allow_html=True)
-
 st.markdown("""
 <style>
     [data-testid="stSidebar"] {display: none;}
@@ -31,16 +27,12 @@ st.markdown("""
     header {visibility: hidden;}
     .stApp { background: #1B2A4A !important; }
     .block-container { padding: 0 !important; margin: 0 !important; max-width: 100% !important; }
-
     .topbar { padding: 18px 48px; background: #1B2A4A; border-bottom: 0.5px solid rgba(255,255,255,0.08); display: flex; align-items: center; justify-content: space-between; }
     .topbar-logo { font-size: 28px; font-weight: 800; color: #fff; text-decoration: none !important; }
     .topbar-logo span { color: #5B9BD5; }
     .topbar-back { font-size: 13px; color: rgba(255,255,255,0.45); text-decoration: none !important; padding: 7px 16px; border-radius: 8px; border: 0.5px solid rgba(255,255,255,0.12); }
-
     .page-title { font-size: 26px; font-weight: 700; color: #fff; margin-bottom: 6px; }
     .page-sub { font-size: 13px; color: rgba(255,255,255,0.4); margin-bottom: 24px; }
-
-    /* FIXED input styles */
     .stTextInput > div > div > input {
         background: #243557 !important;
         border: 0.5px solid rgba(255,255,255,0.2) !important;
@@ -106,8 +98,6 @@ st.markdown("""
     }
 </style>
 """, unsafe_allow_html=True)
-
-# TOP BAR
 st.markdown("""
 <div class="topbar">
     <a class="topbar-logo" href="/" target="_self"><span>Fake</span>JobDetector</a>
@@ -117,12 +107,10 @@ st.markdown("""
 
 # CENTER LAYOUT
 _, center, _ = st.columns([1, 3, 1])
-
 with center:
     st.markdown("<br>", unsafe_allow_html=True)
     st.markdown('<div class="page-title">🔍 Detector</div>', unsafe_allow_html=True)
     st.markdown('<div class="page-sub">Enter job details — our ML model will analyze it instantly.</div>', unsafe_allow_html=True)
-
     title = st.text_input(
         "Job Title",
         placeholder="e.g. Senior Python Developer at TechCorp",
@@ -140,21 +128,16 @@ with center:
         height=85,
         key="req_input"
     )
-
     col1, col2 = st.columns(2)
     with col1:
         analyze = st.button("🔍 Analyze This Job Posting", use_container_width=True)
     with col2:
         clear = st.button("🔄 Try Another", use_container_width=True)
-
-    # Clear must be checked BEFORE analyze
     if clear:
         # Delete all widget keys
         for key in list(st.session_state.keys()):
             del st.session_state[key]
         st.rerun()
-
-
     if analyze:
         if title or description or requirements:
             with st.spinner("Analyzing..."):
