@@ -3,13 +3,11 @@ import pandas as pd
 import plotly.graph_objects as go
 from wordcloud import WordCloud
 import matplotlib.pyplot as plt
-
 st.set_page_config(
     page_title="Insights",
     page_icon="📊",
     layout="wide"
 )
-# Hide sidebar instantly
 st.markdown("""
 <style>
     [data-testid="stSidebar"] {display: none !important;}
@@ -17,7 +15,6 @@ st.markdown("""
     section[data-testid="stSidebarContent"] {display: none !important;}
 </style>
 """, unsafe_allow_html=True)
-
 st.markdown("""
 <style>
     [data-testid="stSidebar"] {display: none;}
@@ -46,25 +43,18 @@ st.markdown("""
     .stat-label { font-size: 11px; color: rgba(255,255,255,0.4); }
 </style>
 """, unsafe_allow_html=True)
-
-# TOP BAR
 st.markdown("""
 <div class="topbar">
     <a class="topbar-logo" href="/" target="_self"><span>Fake</span>JobDetector</a>
     <a class="topbar-back" href="/" target="_self">← Home</a>
 </div>
 """, unsafe_allow_html=True)
-
-# LOAD DATA
 @st.cache_data
 def load_data():
     df = pd.read_csv('fake_job_postings.csv')
     df.fillna('', inplace=True)
     return df
-
 df = load_data()
-
-# Plotly base config — matches dark navy style
 def plotly_layout(height=280):
     return dict(
         paper_bgcolor='#1B2A4A',
@@ -74,16 +64,12 @@ def plotly_layout(height=280):
         height=height,
         showlegend=False
     )
-
-# CENTER LAYOUT
 _, center, _ = st.columns([0.5, 5, 0.5])
 
 with center:
     st.markdown("<br>", unsafe_allow_html=True)
     st.markdown('<div class="page-title">📊 Dataset Insights</div>', unsafe_allow_html=True)
     st.markdown('<div class="page-sub">Exploratory data analysis of the fake job postings dataset.</div>', unsafe_allow_html=True)
-
-    # STAT CARDS
     total = len(df)
     real = len(df[df['fraudulent'] == 0])
     fake = len(df[df['fraudulent'] == 1])
@@ -109,10 +95,7 @@ with center:
         </div>
     </div>
     """, unsafe_allow_html=True)
-
-    # ROW 1
     col1, col2 = st.columns(2)
-
     with col1:
         st.markdown('<div class="chart-card"><div class="chart-title">Real vs Fake Distribution</div>', unsafe_allow_html=True)
         fig1 = go.Figure(go.Bar(
@@ -131,7 +114,6 @@ with center:
         fig1.update_layout(yaxis_range=[0, max(real, fake) * 1.18])
         st.plotly_chart(fig1, use_container_width=True, config={'displayModeBar': False})
         st.markdown('</div>', unsafe_allow_html=True)
-
     with col2:
         st.markdown('<div class="chart-card"><div class="chart-title">Fake Jobs — Word Cloud</div>', unsafe_allow_html=True)
         fake_text = ' '.join(df[df['fraudulent'] == 1]['description'].tolist())
@@ -149,10 +131,7 @@ with center:
             plt.tight_layout()
             st.pyplot(fig2, use_container_width=True)
         st.markdown('</div>', unsafe_allow_html=True)
-
-    # ROW 2
     col3, col4 = st.columns(2)
-
     with col3:
         st.markdown('<div class="chart-card"><div class="chart-title">Real Jobs — Word Cloud</div>', unsafe_allow_html=True)
         real_text = ' '.join(df[df['fraudulent'] == 0]['description'].tolist()[:500])
@@ -170,7 +149,6 @@ with center:
             plt.tight_layout()
             st.pyplot(fig3, use_container_width=True)
         st.markdown('</div>', unsafe_allow_html=True)
-
     with col4:
         st.markdown('<div class="chart-card"><div class="chart-title">Description Length — Real vs Fake</div>', unsafe_allow_html=True)
         df['text_length'] = df['description'].apply(len)
@@ -204,8 +182,6 @@ with center:
         fig4.update_yaxes(showgrid=False, color='white', tickfont=dict(size=9))
         st.plotly_chart(fig4, use_container_width=True, config={'displayModeBar': False})
         st.markdown('</div>', unsafe_allow_html=True)
-
-    # ROW 3 — Model Performance
     st.markdown('<div class="chart-card"><div class="chart-title">📈 Model Performance</div>', unsafe_allow_html=True)
     col5, col6, col7, col8 = st.columns(4)
     metrics = [
