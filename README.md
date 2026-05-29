@@ -49,5 +49,3 @@ F1 Score - 63%
 
 Author
 Name: Gogula Siri chandana - Siri6281
-Internship: Synent Technologies — Data Science
-Task: Task 9 — End-to-End Data Science Project
